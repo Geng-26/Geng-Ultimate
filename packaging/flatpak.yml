@@ -1,0 +1,82 @@
+app-id: io.github.gtzx26.GengUltimate
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: geng-ultimate
+branch: stable
+separate-locales: false
+appstream-compose: false
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.secrets
+  - --filesystem=~/Geng-Ultimate:create
+modules:
+  - name: yt-dlp
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 yt-dlp_linux /app/bin/yt-dlp
+    sources:
+      - type: file
+        url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_linux
+        sha256: 767ba9dce7052aa196f8b12652f433d76de128ba168966fa84b6394d5e6c6795
+        dest-filename: yt-dlp_linux
+  - name: ffmpeg
+    buildsystem: simple
+    build-commands:
+      - tar -xJf ffmpeg-9.0.2.tar.xz
+      - cd ffmpeg-9.0.2 && ./configure --prefix=/app --bindir=/app/bin --libdir=/app/lib --shlibdir=/app/lib --disable-static --enable-shared --disable-autodetect --disable-network --disable-ffplay --disable-doc --disable-debug --disable-x86asm
+      - make -C ffmpeg-9.0.2 -j2
+      - make -C ffmpeg-9.0.2 install
+      - install -Dm644 ffmpeg-9.0.2/COPYING.LGPLv2.1 /app/share/licenses/io.github.gtzx26.GengUltimate/ffmpeg/COPYING.LGPLv2.1
+      - install -Dm644 ffmpeg-9.0.2.tar.xz /app/share/licenses/io.github.gtzx26.GengUltimate/ffmpeg/ffmpeg-9.0.2.tar.xz
+      - install -Dm644 ffmpeg-9.0.2.tar.xz.asc /app/share/licenses/io.github.gtzx26.GengUltimate/ffmpeg/ffmpeg-9.0.2.tar.xz.asc
+      - install -Dm644 ffmpeg-devel.asc /app/share/licenses/io.github.gtzx26.GengUltimate/ffmpeg/ffmpeg-devel.asc
+      - install -Dm644 ffmpeg-build-config.txt /app/share/licenses/io.github.gtzx26.GengUltimate/ffmpeg/build-config.txt
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/doc/ffmpeg
+      - /share/man
+    sources:
+      - type: file
+        path: ../build/sources/ffmpeg-9.0.2/ffmpeg-9.0.2.tar.xz
+        sha256: 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+        dest-filename: ffmpeg-9.0.2.tar.xz
+      - type: file
+        path: ../build/sources/ffmpeg-9.0.2/ffmpeg-9.0.2.tar.xz.asc
+        sha256: d617fd94ea354dadd2a8bb16243d37c44e1e9729b06b6ad58fe30bfb0fa943f2
+        dest-filename: ffmpeg-9.0.2.tar.xz.asc
+      - type: file
+        path: ../build/sources/ffmpeg-9.0.2/ffmpeg-devel.asc
+        sha256: 397b3becedcd5a98769967ff1ff8501ddc89f8368b8f766e4701377d7dbaabe5
+        dest-filename: ffmpeg-devel.asc
+      - type: file
+        path: ffmpeg-build-config.txt
+        dest-filename: ffmpeg-build-config.txt
+  - name: geng-ultimate
+    buildsystem: simple
+    build-commands:
+      - cargo test --offline --locked --release
+      - cargo build --offline --locked --release
+      - install -Dm755 target/release/geng-ultimate /app/bin/geng-ultimate
+      - install -Dm644 assets/app-icon.png /app/share/icons/hicolor/256x256/apps/io.github.gtzx26.GengUltimate.png
+      - install -Dm644 assets/app-icon.png /app/share/geng-ultimate/app-icon.png
+      - install -Dm644 assets/donation-qr.png /app/share/geng-ultimate/donation-qr.png
+      - install -Dm644 assets/translations.json /app/share/geng-ultimate/translations.json
+      - install -Dm644 assets/THIRD_PARTY_NOTICES.md /app/share/geng-ultimate/THIRD_PARTY_NOTICES.md
+      - install -Dm644 packaging/io.github.gtzx26.GengUltimate.desktop /app/share/applications/io.github.gtzx26.GengUltimate.desktop
+      - install -Dm644 packaging/io.github.gtzx26.GengUltimate.metainfo.xml /app/share/metainfo/io.github.gtzx26.GengUltimate.metainfo.xml
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/geng-ultimate/cargo
+        CARGO_NET_OFFLINE: 'true'
+    sources:
+      - type: dir
+        path: ..

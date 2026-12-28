@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Geng-Ultimate
+Comment=Linux settings and media tools
+Exec=geng-ultimate
+Icon=io.github.gtzx26.GengUltimate
+Terminal=false
+Type=Application
+Categories=Utility;System;AudioVideo;
+StartupNotify=true

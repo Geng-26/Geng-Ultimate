@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.gtzx26.GengUltimate</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Geng-Ultimate</name>
+  <summary>Linux settings and media tools</summary>
+  <description>
+    <p>Geng-Ultimate provides Linux package maintenance tools and media downloading and conversion in a GTK application.</p>
+  </description>
+  <launchable type="desktop-id">io.github.gtzx26.GengUltimate.desktop</launchable>
+  <provides>
+    <binary>geng-ultimate</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+</component>
