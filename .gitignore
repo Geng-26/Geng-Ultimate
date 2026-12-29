@@ -1,7 +1,0 @@
-# Rust build artifacts
-/target/
-
-# Flatpak build workspace and generated bundles
-/build/
-/Geng-Ultimate.flatpak
-/Geng-Ultimate.flatpak.sha256
